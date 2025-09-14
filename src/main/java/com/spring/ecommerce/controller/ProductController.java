@@ -43,4 +43,16 @@ public class ProductController {
             return new ResponseEntity<>(exception.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
+
+    //Logic can also be moved to service to make it more cleaner
+    @GetMapping("/product/{productId}/image")
+    public ResponseEntity<byte[]> getProductImage(@PathVariable("productId") int productId){
+            Optional<Product> product = productService.getProductById(productId);
+            if(product.isEmpty()){
+                return new ResponseEntity<>((HttpStatus.NOT_FOUND));
+            }
+            else{
+                return new ResponseEntity<>(product.get().getImageData(), HttpStatus.OK);
+            }
+    }
 }
