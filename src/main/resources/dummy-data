@@ -1,0 +1,12 @@
+INSERT INTO product (name, description, brand, price, category, release_date, product_available, stock_quantity)
+VALUES
+('Smartphone X1', 'Latest model with 5G support and 128GB storage', 'TechPro', 54999.00, 'Electronics', '2024-02-15', TRUE, 150),
+('Gaming Laptop Z5', 'High-performance laptop with RTX 4060 GPU', 'GameMax', 104999.00, 'Electronics', '2023-11-20', TRUE, 80),
+('Wireless Earbuds', 'Noise-cancelling wireless earbuds with long battery life', 'SoundBeat', 4999.00, 'Accessories', '2024-01-10', TRUE, 300),
+('Office Chair Pro', 'Ergonomic office chair with lumbar support', 'FurniCo', 15999.00, 'Furniture', '2022-09-05', TRUE, 45),
+('Espresso Machine', 'Automatic espresso machine with milk frother', 'BrewMaster', 34999.00, 'Kitchen', '2023-03-18', TRUE, 60),
+('Yoga Mat', 'Non-slip yoga mat with extra cushioning', 'FitLife', 1299.00, 'Fitness', '2023-05-25', TRUE, 120),
+('Smartwatch V2', 'Fitness tracking smartwatch with heart rate monitor', 'WristTech', 14999.00, 'Wearables', '2024-06-12', FALSE, 0),
+('Novel - The Silent Forest', 'Best-selling mystery novel', 'BookHouse', 499.00, 'Books', '2021-07-30', TRUE, 500),
+('Winter Jacket', 'Waterproof insulated winter jacket', 'WarmWear', 6999.00, 'Clothing', '2023-10-01', TRUE, 200),
+('Bluetooth Speaker', 'Portable Bluetooth speaker with deep bass', 'SoundWave', 2999.00, 'Electronics', '2022-12-15', TRUE, 100);
