@@ -65,7 +65,18 @@ public class ProductController {
             productService.addOrUpdateProduct(product, image);
             return new ResponseEntity<>("Product Updated Successfully", HttpStatus.OK);
         }catch(Exception exception){
-            return new ResponseEntity<>(exception.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<>(exception.getMessage(), HttpStatus.BAD_REQUEST);
+        }
+    }
+
+    // Delete
+    @DeleteMapping("/product/{id}")
+    public ResponseEntity<String> deleteProduct(@PathVariable("id") int productId){
+        if(productService.deleteProduct(productId)){
+            return new ResponseEntity<>("Product Deleted Successfully", HttpStatus.OK);
+        }
+        else{
+            return new ResponseEntity<>("Product Not Deleted Successfully", HttpStatus.NOT_FOUND);
         }
     }
 }

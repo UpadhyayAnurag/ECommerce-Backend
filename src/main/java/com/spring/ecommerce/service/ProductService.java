@@ -31,4 +31,15 @@ public class ProductService {
         product.setImageData(image.getBytes());
         return productRepo.save(product);
     }
+
+    public boolean deleteProduct(int id) {
+        Optional<Product> product = productRepo.findById(id);
+        if(product.isPresent()){
+            productRepo.deleteById(id);
+            return true;
+        }
+        else{
+            return false;
+        }
+    }
 }
