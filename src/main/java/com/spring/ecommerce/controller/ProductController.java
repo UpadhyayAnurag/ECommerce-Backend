@@ -4,6 +4,7 @@ import com.spring.ecommerce.model.Product;
 import com.spring.ecommerce.service.ProductService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -13,6 +14,7 @@ import java.util.Optional;
 
 @RequestMapping("/api")
 @RestController()
+@CrossOrigin(origins = "http://localhost:3000")
 public class ProductController {
 
     @Autowired
@@ -35,16 +37,16 @@ public class ProductController {
     }
 
     @PostMapping("/product")
-    public ResponseEntity<?> addProduct(@RequestPart("product") Product product, @RequestPart("image") MultipartFile image){
+    public ResponseEntity<?> updateProduct(@RequestPart("product") Product product, @RequestPart("image") MultipartFile image){
         try{
-            Product savedProduct = productService.addProduct(product, image);
+            Product savedProduct = productService.addOrUpdateProduct(product, image);
             return new ResponseEntity<>(savedProduct, HttpStatus.CREATED);
         }catch (Exception exception){
             return new ResponseEntity<>(exception.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
 
-    //Logic can also be moved to service to make it more cleaner
+    //Logic can also be moved to service to make it cleaner
     @GetMapping("/product/{productId}/image")
     public ResponseEntity<byte[]> getProductImage(@PathVariable("productId") int productId){
             Optional<Product> product = productService.getProductById(productId);
@@ -54,5 +56,16 @@ public class ProductController {
             else{
                 return new ResponseEntity<>(product.get().getImageData(), HttpStatus.OK);
             }
+    }
+
+    // Update
+    @PutMapping("/product/{id}")
+    public ResponseEntity<String> updateProduct(@PathVariable("id") int id, @RequestPart("product") Product product, @RequestPart("image") MultipartFile image){
+        try{
+            productService.addOrUpdateProduct(product, image);
+            return new ResponseEntity<>("Product Updated Successfully", HttpStatus.OK);
+        }catch(Exception exception){
+            return new ResponseEntity<>(exception.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
+        }
     }
 }
