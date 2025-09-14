@@ -1,6 +1,6 @@
 package com.spring.ecommerce.repo;
 
-import com.spring.ecommerce.Product;
+import com.spring.ecommerce.model.Product;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
