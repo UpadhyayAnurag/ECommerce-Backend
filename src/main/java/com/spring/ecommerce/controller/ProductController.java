@@ -79,4 +79,16 @@ public class ProductController {
             return new ResponseEntity<>("Product Not Deleted Successfully", HttpStatus.NOT_FOUND);
         }
     }
+
+    // Search
+    @GetMapping("/product/search")
+    public ResponseEntity<List<Product>> searchProduct(@RequestParam("keyword") String keyword){
+        List<Product> products = productService.searchProduct(keyword);
+        if(products.isEmpty()){
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+        else{
+            return new ResponseEntity<>(products, HttpStatus.OK);
+        }
+    }
 }
