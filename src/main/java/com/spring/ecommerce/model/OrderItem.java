@@ -19,7 +19,7 @@ import java.math.BigDecimal;
 public class OrderItem {
 
     @Id
-    private int orderId;
+    private int id;
 
     @ManyToOne
     private Product product;
