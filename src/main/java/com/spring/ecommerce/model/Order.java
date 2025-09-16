@@ -20,7 +20,6 @@ public class Order {
     @Column(unique = true)
     private String orderId;
     private String customerName;
-    private String CustomerName;
     private String customerEmail;
     private String status;
     private LocalDate orderDate;
