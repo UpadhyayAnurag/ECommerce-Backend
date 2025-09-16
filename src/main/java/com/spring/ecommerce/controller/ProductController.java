@@ -13,7 +13,7 @@ import java.util.Optional;
 
 @RequestMapping("/api")
 @RestController()
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(origins = "http://localhost:5173")
 public class ProductController {
 
     @Autowired
@@ -36,7 +36,7 @@ public class ProductController {
     }
 
     @PostMapping("/product")
-    public ResponseEntity<?> updateProduct(@RequestPart("product") Product product, @RequestPart("image") MultipartFile image){
+    public ResponseEntity<?> addProduct(@RequestPart("product") Product product, @RequestPart("imageFile") MultipartFile image){
         try{
             Product savedProduct = productService.addOrUpdateProduct(product, image);
             return new ResponseEntity<>(savedProduct, HttpStatus.CREATED);
@@ -59,7 +59,7 @@ public class ProductController {
 
     // Update
     @PutMapping("/product/{id}")
-    public ResponseEntity<String> updateProduct(@PathVariable("id") int id, @RequestPart("product") Product product, @RequestPart("image") MultipartFile image){
+    public ResponseEntity<String> updateProduct(@PathVariable("id") int id, @RequestPart("product") Product product, @RequestPart("imageFile") MultipartFile image){
         try{
             productService.addOrUpdateProduct(product, image);
             return new ResponseEntity<>("Product Updated Successfully", HttpStatus.OK);
