@@ -1,9 +1,7 @@
 package com.spring.ecommerce.model;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -21,6 +19,7 @@ public class Order {
     @Column(unique = true)
     private String orderId;
     private String customerName;
+    @Column(nullable = false)
     private String customerEmail;
     private String status;
     private LocalDate orderDate;
