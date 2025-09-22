@@ -1,7 +1,0 @@
-2025-09-23 00:36:16 INFO  c.s.e.a.PerformanceMonitoringAspect - Method getProductById executed in 117 ms
-2025-09-23 00:36:29 ERROR c.s.ecommerce.aop.ValidationAspect - Invalid Product Id
-2025-09-23 00:36:29 INFO  c.s.e.a.PerformanceMonitoringAspect - Method getProductById executed in 0 ms
-2025-09-23 00:38:59 ERROR c.s.ecommerce.aop.ValidationAspect - Invalid Product Id
-2025-09-23 00:38:59 INFO  c.s.e.a.PerformanceMonitoringAspect - Method getProductById executed in 7 ms
-2025-09-23 00:39:35 ERROR c.s.ecommerce.aop.ValidationAspect - Invalid Product Id
-2025-09-23 00:39:35 INFO  c.s.e.a.PerformanceMonitoringAspect - Method getProductById executed in 0 ms
