@@ -1,0 +1,1 @@
+2025-09-23 00:36:16 DEBUG org.hibernate.SQL - select p1_0.id,p1_0.brand,p1_0.category,p1_0.description,p1_0.image_data,p1_0.image_name,p1_0.image_type,p1_0.name,p1_0.price,p1_0.product_available,p1_0.release_date,p1_0.stock_quantity from product p1_0 where p1_0.id=?
