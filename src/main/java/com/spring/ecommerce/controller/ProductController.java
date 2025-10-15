@@ -35,7 +35,7 @@ public class ProductController {
         }
     }
 
-    @PostMapping("/product")
+    @PostMapping("/admin/product")  // Changed endpoint to allow only Admins to access this
     public ResponseEntity<?> addProduct(@RequestPart("product") Product product, @RequestPart("imageFile") MultipartFile image){
         try{
             Product savedProduct = productService.addOrUpdateProduct(product, image);
@@ -58,7 +58,7 @@ public class ProductController {
     }
 
     // Update
-    @PutMapping("/product/{id}")
+    @PutMapping("/admin/product/{id}") // Changed endpoint to allow only Admins to access this
     public ResponseEntity<String> updateProduct(@PathVariable("id") int id, @RequestPart("product") Product product, @RequestPart("imageFile") MultipartFile image){
         try{
             productService.addOrUpdateProduct(product, image);
@@ -69,7 +69,7 @@ public class ProductController {
     }
 
     // Delete
-    @DeleteMapping("/product/{id}")
+    @DeleteMapping("/admin/product/{id}") // Changed endpoint to allow only Admins to access this
     public ResponseEntity<String> deleteProduct(@PathVariable("id") int productId){
         if(productService.deleteProduct(productId)){
             return new ResponseEntity<>("Product Deleted Successfully", HttpStatus.OK);
